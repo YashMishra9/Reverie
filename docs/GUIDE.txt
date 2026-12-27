@@ -1,0 +1,44 @@
+Reverie 1.0.0   /   Windows 11 x64
+
+Run the per-user setup. Windows 11 with .NET Framework 4.8 or later is required.
+The player, effects, icon and offline samples are embedded. Spotify Desktop is
+separate and needed for live playback. This release is unsigned. Keep Windows
+security enabled. If Defender flags the download, stop and investigate.
+
+Start Spotify Desktop, play a track locally, open Reverie and choose Enter player.
+For timed lyrics use S > Lyrics. Open a local UTF-8 LRC or enable LRCLIB, which
+sends title, artist, album and duration over HTTPS. Line-only timing estimates
+each word. Reload bypasses the cache. Only use lyrics you may use.
+Keeping lyrics offline is optional and requires lookup enabled. Up to 64 results
+are protected for this Windows account. Clear offline cache removes these files.
+
+Ctrl+K opens search on Home only. Escape closes it. Recent plays stay in memory.
+Type to filter recent plays locally. For live Spotify results as you type and playback in Reverie, create a
+Spotify Web API application at https://developer.spotify.com/dashboard, register
+http://127.0.0.1:43827/reverie/ and enter the public client ID in the search panel.
+Never enter a client secret. Browser sign-in asks for playback control. The access
+token stays in memory until disconnect, expiry or exit. Playback requires Premium,
+an active Spotify device and an account allowed by the developer app. Choosing a
+result changes the active Spotify device's playback. Credentials are not bundled.
+
+H opens Home. Choose scenes with 1 to 7. Tab switches views. F11 toggles full
+screen. Space toggles playback. P opens the mini player. M reduces motion.
+S > Look > Motion and sound controls artwork crossfades, edge lighting, framing,
+adaptive simplification, session credits and Windows output level response.
+Output level includes other apps. No microphone or audio recording is used.
+End credits follow a stopped or disconnected session after four seconds.
+Esc dismisses credits. S > Look > Presets and shortcuts saves three looks.
+Ctrl+J cycles slots by default. Release checking is optional and reads version.txt
+from the Reverie site over HTTPS. Updates require a manual download.
+
+S > Wallpaper controls the temporary desktop layer and optional second screen.
+Extend your Windows desktop for projection. The wallpaper layer is experimental
+and depends on Windows Explorer. Stop the layer or quit to restore the desktop.
+
+Opt-in Memories counts a listen after 30 seconds. Universe shows your most played
+artists and songs. Local listening history includes titles, artists, hours and
+moods in plain text and can be cleared from Memories. PNG export is manual.
+Settings, diagnostic state and selected portraits live alongside Reverie.exe.
+History, presets, preferences and offline cache are in %LOCALAPPDATA%\Reverie\Studio.
+User files may remain after uninstall. Use Installed apps to uninstall Reverie.
+Reverie is independent and is not affiliated with Spotify.
