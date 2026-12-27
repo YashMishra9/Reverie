@@ -36,3 +36,17 @@ preview.onclick=()=>{
  preview.textContent='Stop preview';
  showWord(0);
 };
+
+const effects = $('#effects');
+const clip = effects.querySelector('video');
+$('#watch').addEventListener('click', event => {
+  if (!effects.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  effects.showModal();
+  clip.play().catch(() => { /* Native controls remain available. */ });
+});
+effects.querySelector('button').onclick = () => effects.close();
+effects.addEventListener('close', () => {
+  clip.pause();
+  clip.currentTime = 0;
+});

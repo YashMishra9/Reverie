@@ -26,6 +26,9 @@ screen. Space toggles playback. P opens the mini player. M reduces motion.
 S > Look > Motion and sound controls artwork crossfades, edge lighting, framing,
 adaptive simplification, word emphasis, session credits and Windows output level response.
 Output level includes other apps. No microphone or audio recording is used.
+S > Look > Instrumental mode > Immersive lets you select an effect for longer
+breaks. Auto uses genre tags when available, then track and lyric clues. Effects
+fade before the next word. Reduced motion turns off these break effects.
 End credits follow a stopped or disconnected session after four seconds.
 Esc dismisses credits. S > Look > Presets and shortcuts saves three looks.
 Ctrl+J cycles slots by default. Release checking is optional and reads version.txt

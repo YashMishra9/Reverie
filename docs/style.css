@@ -49,3 +49,11 @@ header .pill{padding:9px 14px}
 @keyframes resolve{0%,25%{background-position:100%;opacity:1}85%,100%{background-position:0%;opacity:0}}
 }
 main{overflow-x:clip}
+.watch{display:inline-flex;align-items:center;gap:9px;color:#eadfff;background:#c7a3ff12;border:1px solid #d7bfff4a;border-radius:32px;padding:10px 17px;font-size:.95rem;font-weight:600}
+.watch:hover{background:#c7a3ff25;border-color:#d7bfff}
+.watch span{padding-left:11px;border-left:1px solid #d7bfff55;color:#ccbbdd;font-size:.85rem;font-variant-numeric:tabular-nums}
+#effects{color:inherit;background:#15101f;border:1px solid #dcc2ff4a;padding:0;width:min(92vw,960px);border-radius:20px}
+#effects::backdrop{background:#06040de3}
+#effects>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 5%}
+#effects video{display:block;width:100%;height:auto;max-height:64vh;background:#06040d}
+#effects p{margin:14px 5% 20px;color:#d5c9e7;font-size:.93rem}
