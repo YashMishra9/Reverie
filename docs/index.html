@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;self&apos;; style-src &apos;self&apos;; img-src &apos;self&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;; object-src &apos;none&apos;"><meta name="referrer" content="no-referrer"><title>Reverie — A visual player for Windows and Android</title>
-<meta name="description" content="Timed lyrics, responsive lighting and seven scenes for local music on Android and Spotify on Windows. Download Reverie for Windows 11 and Android."><link rel="icon" href="mark.png"><link rel="stylesheet" href="style.css?v=deck"><script defer src="app.js"></script></head>
+<meta name="description" content="Timed lyrics, responsive lighting and seven scenes for local music on Android and Spotify on Windows. Download Reverie for Windows 11 and Android."><link rel="icon" href="mark.png"><link rel="stylesheet" href="style.css?v=first"><script defer src="app.js?v=first"></script></head>
 <body><header><a class="brand" href="#start"><img width="42" height="42" alt="" src="mark.png">Reverie</a><nav aria-label="Explore Reverie">
 <a href="#scenes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v14H3zM7 3h10M10 10l5 3-5 3z"/></svg>Scenes</a>
 <a href="#features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-9v14m5-16v18m5-14v10m4-7v4"/></svg>Features</a>
@@ -10,34 +10,34 @@
 <div id="hero">
 <div id="art" aria-hidden="true"><div class="dust"></div><div class="disc"><div class="label"><b>Reverie</b><i></i><span>STEREO &nbsp; ✦ &nbsp; 33⅓</span></div></div><div class="ring"></div><div class="star">✦</div></div>
 <section class="lead"><div class="eyebrow"><span class="wave"></span> REVERIE 1.0.0   /   WINDOWS + ANDROID</div>
-<h1>Music,<br><em>in motion.</em></h1><p>Watch your lyrics move through light, colour and space. Visualize local music on Android or follow Spotify playback on Windows.</p>
+<h1>Music,<br><em>in motion.</em></h1><p>Watch each word land in time with the music. Play local files on Android or follow Spotify Desktop on Windows.</p>
 <div class="platforms"><a class="download" href="#windows"><span class="win"></span>Windows</a><a class="download phone" href="#android">Android APK</a></div>
 <small>Free · Windows 11 x64 and Android 8 or later</small></section>
 <button id="spin" aria-pressed="false">Pause record</button></div>
 <section id="scenes"><div class="eyebrow">THE SCENE SELECTOR</div><h2>Find your <em>frequency.</em></h2>
-<div class="scene"><img id="sky" src="orbit0.png" width="1200" height="740" alt=""><div><h3 id="name">Director’s Cut</h3><p id="detail" aria-live="polite">Light and camera movement follow changes in vocal pace and energy.</p></div></div><div id="chooser" aria-label="Preview a scene"></div></section>
-<section id="features"><div class="eyebrow">INSIDE THE PLAYER</div><h2>From the first word<br>to the <em>final credits.</em></h2>
+<div class="scene"><figure class="screen"><img id="sky" src="orbit0.png" width="1200" height="740" alt=""><span id="words" aria-hidden="true"></span></figure><div><h3 id="name">Director’s Cut</h3><p id="detail" aria-live="polite">Light and camera movement follow changes in vocal pace and energy.</p><button id="tryLyrics" aria-pressed="false">Preview lyrics</button></div></div><div id="chooser" aria-label="Preview a scene"></div></section>
+<section id="features"><div class="eyebrow">INSIDE THE PLAYER</div><h2>A closer look at<br><em>Reverie 1.0.0.</em></h2>
 <div class="split"><img src="player.png" width="810" height="522" alt="Reverie's Windows app showing its scene selector"><div>
-<h3>Lyrics that keep pace</h3><p>Use timed LRC files or opt in to LRCLIB. Word timestamps drive the animations. Line-only files use estimated timing.</p>
-<h3>Room for the music</h3><p>Fade between covers, soften the lights during fast verses and send the show to a second display.</p>
-<h3>Your own night sky</h3><p>Turn on Memories to map artists and songs into a constellation on your PC. Export a monthly recap when you want to share it.</p>
+<h3>Lyrics that keep pace</h3><p>Open a timed LRC file or opt in to LRCLIB. Reverie follows word timestamps and uses the pace of nearby lines to estimate missing timings.</p>
+<h3>A steady frame</h3><p>Cinematic bars stay in place while longer words grow in emphasis. A soft sweep of light fades the last word into the artwork during a break.</p>
+<h3>Two ways to listen</h3><p>On Windows, send the scene to a second screen or map your listens with Memories. On Android, switch between Cinema, Roaming and Vinyl for local tracks.</p>
 </div></div></section>
 <section id="download"><div class="eyebrow">CHOOSE YOUR PLATFORM</div><h2>Take it for <em>a spin.</em></h2>
 <div class="releases"><article id="windows"><h3>Windows</h3><a class="download" download href="ReverieSetup-1.0.0.exe"><span class="win"></span>Download .exe</a>
-<p>Windows 11 x64 · .NET Framework 4.8 or newer · 5.21 MB</p>
+<p>Windows 11 x64 · .NET Framework 4.8 or newer · Version 1.0.0 · 5.21 MB</p>
 <p class="notice"><strong>Unsigned installer.</strong> Windows may show a SmartScreen warning. Keep security protections enabled. If the download is blocked or flagged, stop and check the file.</p>
-<details><summary>Verify the installer</summary><p>Use Get-FileHash in PowerShell on the downloaded file and compare the SHA-256 value below. A match checks file integrity. It does not verify publisher identity.</p><code>5DC37855FA741126BDB68FD6E2DC43968D7AF196CDE6D86459339D96825D3861</code><a href="SHA256.txt" download>Save checksum</a></details></article>
+<details><summary>Verify the installer</summary><p>Use Get-FileHash in PowerShell on the downloaded file and compare the SHA-256 value below. A match checks file integrity. It does not verify publisher identity.</p><code>1A3E1831E6ED076846C9A56875B61ACE4CB7CEB36507DE110169E46A0655CA3E</code><a href="SHA256.txt" download>Save checksum</a></details></article>
 <article id="android"><h3>Android</h3>
 <a class="download phone" download href="Reverie-1.0.0.apk">Download .apk</a>
-<p>Android 8 or later · 0.71 MB · Version 1.0.0 (build 6)</p>
-<p class="notice"><strong>Direct install outside Google Play.</strong> Keep Play Protect enabled. Stop if Android flags or blocks installation. This build removes notification access. Local files support lyrics and visuals. The separate Spotify remote requires a developer client ID and Premium.</p>
-<details><summary>Verify the APK</summary><p>Compare the downloaded file’s SHA-256 with this value. The APK is signed with the Reverie release key.</p><code>21ACBAFB6064D309F696F4B7B66865785A8E527D45C00D4C5132F90AEB36AB3D</code><a href="Android-SHA256.txt" download>Save checksum</a></details></article></div>
+<p>Android 8 or later · 0.71 MB · Version 1.0.0 (build 7)</p>
+<p class="notice"><strong>Direct install outside Google Play.</strong> Keep Play Protect enabled. Stop if Android flags or blocks installation. Local files support lyrics and visuals without notification access. The separate Spotify remote requires a developer client ID and Premium.</p>
+<details><summary>Verify the APK</summary><p>Compare the downloaded file’s SHA-256 with this value. The APK is signed with the Reverie release key.</p><code>E923FDE0C544D294F8FD748EE2D44961DA4E0B747FBB5AADCA8C8B21C3825752</code><a href="Android-SHA256.txt" download>Save checksum</a></details></article></div>
 </section>
 <section id="help"><h2>Getting <em>started.</em></h2>
 <details open><summary>How do I get started on Windows?</summary><p>Install Reverie and start a song in Spotify Desktop on the same PC. Choose Enter player. Press S and open Lyrics to choose a local LRC file or enable lookup. Try Preview scene without a Spotify account.</p></details>
-<details><summary>How do I get started on Android?</summary><p>Choose Preview lyrics or Open music file. To add timed lyrics, choose Settings → Local lyrics → Open LRC. Neither needs an account. Optional online lookup sends song metadata to LRCLIB. The Spotify remote controls playback only. It does not display Spotify lyrics or visuals. Wallpaper mode requires a return photo and stays assigned until changed in Android settings.</p></details><details><summary>Can I search on Windows?</summary><p>On Home, press Ctrl + K to filter recent plays. For catalog results, expand Spotify connection, follow the developer setup and sign in through your browser. In-app playback requires Spotify Premium and an active device.</p></details>
+<details><summary>How do I get started on Android?</summary><p>Choose Preview lyrics or Open music file. To add timed lyrics, choose Settings → Local lyrics → Open LRC. Use Timing to move the words earlier or later. Local playback and preview work without an account. Optional online lookup sends song metadata to LRCLIB. The Spotify remote controls playback only. It does not display Spotify lyrics or visuals. Wallpaper mode requires a return photo and stays assigned until changed in Android settings.</p></details><details><summary>Can I search on Windows?</summary><p>On Home, press Ctrl + K to filter recent plays. For catalog results, expand Spotify connection, follow the developer setup and sign in through your browser. In-app playback requires Spotify Premium and an active device.</p></details>
 <details><summary>What stays on my PC?</summary><p>Memories and offline lyric caching are optional and local. Online lookup sends song metadata to LRCLIB. Search uses Spotify. Optional update checks request this site's version file. Reactive lighting uses the overall Windows output level, without recording audio.</p></details>
-<details><summary>Where are the controls?</summary><p>Press H for Home, S for settings, F11 for full screen, M for reduced motion and Tab to switch views. Look under Motion and sound for edge lighting, framing and credits.</p></details>
+<details><summary>Where are the controls?</summary><p>Press H for Home, S for settings, F11 for full screen, M for reduced motion and Tab to switch views. Open Motion and sound to adjust edge lighting, framing, word emphasis and credits.</p></details>
 </section>
 </main>
 <div id="credits">

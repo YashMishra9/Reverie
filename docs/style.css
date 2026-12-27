@@ -32,3 +32,20 @@ header nav a{padding:0 3px;font-size:13px;gap:5px}
 header .pill{padding:9px 14px}
 }
 @media(max-width:370px){header nav a{font-size:12px;gap:3px}header nav svg{width:15px}}
+
+.screen{position:relative;margin:0;isolation:isolate}
+#words{display:none;position:absolute;inset:0;place-items:center;color:white;background:#09061559;border-block:clamp(12px,2.5vw,38px) solid #08070c;font:800 clamp(38px,7vw,106px)/1 "Segoe UI",sans-serif;letter-spacing:-.055em;text-shadow:0 4px 32px #160b27}
+.showing #words{display:grid}
+#tryLyrics{background:#19132cd9;border-color:#ffffff80}
+@media(min-width:851px){
+.showing>div{width:auto;top:auto;bottom:10%;transform:none}
+.showing :is(#detail,#name){display:none}
+}
+@media(max-width:850px){#tryLyrics{margin-bottom:14px}}
+@media(prefers-reduced-motion:no-preference){
+#words b{animation:arrive .24s ease-out}
+#words b.finish{background:linear-gradient(105deg,#fff 35%,#ffd3a0 48%,#fff 60%);background-size:300% 100%;background-clip:text;color:transparent;animation:resolve 1.2s ease-in forwards}
+@keyframes arrive{from{transform:translateY(.14em) scale(.94);opacity:.45}}
+@keyframes resolve{0%,25%{background-position:100%;opacity:1}85%,100%{background-position:0%;opacity:0}}
+}
+main{overflow-x:clip}

@@ -8,7 +8,7 @@ security enabled. If Defender flags the download, stop and investigate.
 Start Spotify Desktop, play a track locally, open Reverie and choose Enter player.
 For timed lyrics use S > Lyrics. Open a local UTF-8 LRC or enable LRCLIB, which
 sends title, artist, album and duration over HTTPS. Line-only timing estimates
-each word. Reload bypasses the cache. Only use lyrics you may use.
+each word using the pace of nearby lines. Reload bypasses the cache. Only use lyrics you may use.
 Keeping lyrics offline is optional and requires lookup enabled. Up to 64 results
 are protected for this Windows account. Clear offline cache removes these files.
 
@@ -24,7 +24,7 @@ result changes the active Spotify device's playback. Credentials are not bundled
 H opens Home. Choose scenes with 1 to 7. Tab switches views. F11 toggles full
 screen. Space toggles playback. P opens the mini player. M reduces motion.
 S > Look > Motion and sound controls artwork crossfades, edge lighting, framing,
-adaptive simplification, session credits and Windows output level response.
+adaptive simplification, word emphasis, session credits and Windows output level response.
 Output level includes other apps. No microphone or audio recording is used.
 End credits follow a stopped or disconnected session after four seconds.
 Esc dismisses credits. S > Look > Presets and shortcuts saves three looks.
