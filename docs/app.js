@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const scenes=[["Directorâ€™s Cut","Light and camera movement follow changes in vocal pace and energy."],["After Hours","Crimson light and long shadows for a late-night listen."],["Euphoria","Bright coral flares and sweeping movement for the hook."],["Dreamstate","Soft violet light and drifting echoes."],["Noir","Silver light, deep shadows and a steady camera."],["Hyperdrive","Electric blues and fast trails for high-energy tracks."],["Sanctuary","Warm highlights, soft greens and gentle motion."]];
+const scenes=[["Director’s Cut","Light and camera movement follow changes in vocal pace and energy."],["After Hours","Crimson light and long shadows for a late-night listen."],["Euphoria","Bright coral flares and sweeping movement for the hook."],["Dreamstate","Soft violet light and drifting echoes."],["Noir","Silver light, deep shadows and a steady camera."],["Hyperdrive","Electric blues and fast trails for high-energy tracks."],["Sanctuary","Warm highlights, soft greens and gentle motion."]];
 scenes.forEach(([title,info],index)=>{
  const b=document.createElement('button');b.textContent=title;
  b.setAttribute('aria-pressed',index===0);
@@ -60,9 +60,9 @@ const message = (text, error = false) => {
 };
 function feedbackText() {
   const data = new FormData(notesForm);
-  return ['Reverie 1.1.0','Platform â€” '+(data.get('platform') || 'Unspecified'),
-    'Motion â€” '+data.get('motion'),'Lyrics â€” '+data.get('lyrics').trim(),
-    'Next change â€” '+data.get('suggestion').trim()].join('\n\n');
+  return ['Reverie 1.1.0','Platform — '+(data.get('platform') || 'Unspecified'),
+    'Motion — '+data.get('motion'),'Lyrics — '+data.get('lyrics').trim(),
+    'Next change — '+data.get('suggestion').trim()].join('\n\n');
 }
 $('#saveNotes').onclick = () => {
   const a = document.createElement('a');
@@ -106,7 +106,7 @@ notesForm.addEventListener('submit', async event => {
   const controls = notesForm.querySelectorAll('select, textarea, button[type="button"]');
   controls.forEach(field => field.disabled = true);
   send.disabled = true;
-  send.textContent = 'Sendingâ€¦';
+  send.textContent = 'Sending…';
   message('');
   const controller = new AbortController();
   const timeout = setTimeout(()=>controller.abort(),15000);
@@ -120,7 +120,7 @@ notesForm.addEventListener('submit', async event => {
     submitted = true;
     message('Thank you. Your feedback reached the Reverie team.');
   } catch {
-    message('We couldnâ€™t confirm delivery. Your notes are still here. Retry or save a copy.',true);
+    message('We couldn’t confirm delivery. Your notes are still here. Retry or save a copy.',true);
   } finally {
     clearTimeout(timeout);
     controls.forEach(field => field.disabled = false);
