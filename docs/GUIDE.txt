@@ -1,11 +1,23 @@
-Reverie 1.0.0   /   Windows 11 x64
+Reverie 1.1.0   /   Windows 11 x64
 
 Run the per-user setup. Windows 11 with .NET Framework 4.8 or later is required.
-The player, effects, icon and offline samples are embedded. Spotify Desktop is
-separate and needed for live playback. This release is unsigned. Keep Windows
+The player, effects, icon and offline samples are embedded. Local playback works
+without Spotify Desktop. This release is unsigned. Keep Windows
 security enabled. If Defender flags the download, stop and investigate.
 
-Start Spotify Desktop, play a track locally, open Reverie and choose Enter player.
+Choose Open files or press Ctrl+O to play one or more local songs. Select the
+progress bar to seek. A matching .lrc in the same folder loads automatically.
+Press ? for shortcuts. S > Lyrics contains the local controls, reading options
+and Follow Spotify. Use the latter to return to an active Spotify Desktop session.
+
+Tap to sync accepts one original line per row. Add | before a translation or
+romanization. Press Start, then tap Space per line or word. Undo rewinds briefly.
+Save LRC exports a copy and saves the lyrics for this track in your local
+Reverie Studio folder. Tap timing resets the track offset to zero.
+15 s silent clip opens a local HTML preview for a song. Keep its browser tab
+visible during recording and save the resulting video. The HTML contains
+the selected words and track details. Only share material you may distribute.
+
 For timed lyrics use S > Lyrics. Open a local UTF-8 LRC or enable LRCLIB, which
 sends title, artist, album and duration over HTTPS. Line-only timing estimates
 each word using the pace of nearby lines. Reload bypasses the cache. Only use lyrics you may use.
@@ -26,9 +38,6 @@ screen. Space toggles playback. P opens the mini player. M reduces motion.
 S > Look > Motion and sound controls artwork crossfades, edge lighting, framing,
 adaptive simplification, word emphasis, session credits and Windows output level response.
 Output level includes other apps. No microphone or audio recording is used.
-S > Look > Instrumental mode > Immersive lets you select an effect for longer
-breaks. Auto uses genre tags when available, then track and lyric clues. Effects
-fade before the next word. Reduced motion turns off these break effects.
 End credits follow a stopped or disconnected session after four seconds.
 Esc dismisses credits. S > Look > Presets and shortcuts saves three looks.
 Ctrl+J cycles slots by default. Release checking is optional and reads version.txt

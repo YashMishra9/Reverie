@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const scenes=[["Director’s Cut","Light and camera movement follow changes in vocal pace and energy."],["After Hours","Crimson light and long shadows for a late-night listen."],["Euphoria","Bright coral flares and sweeping movement for the hook."],["Dreamstate","Soft violet light and drifting echoes."],["Noir","Silver light, deep shadows and a steady camera."],["Hyperdrive","Electric blues and fast trails for high-energy tracks."],["Sanctuary","Warm highlights, soft greens and gentle motion."]];
+const scenes=[["Directorâ€™s Cut","Light and camera movement follow changes in vocal pace and energy."],["After Hours","Crimson light and long shadows for a late-night listen."],["Euphoria","Bright coral flares and sweeping movement for the hook."],["Dreamstate","Soft violet light and drifting echoes."],["Noir","Silver light, deep shadows and a steady camera."],["Hyperdrive","Electric blues and fast trails for high-energy tracks."],["Sanctuary","Warm highlights, soft greens and gentle motion."]];
 scenes.forEach(([title,info],index)=>{
  const b=document.createElement('button');b.textContent=title;
  b.setAttribute('aria-pressed',index===0);
@@ -49,4 +49,82 @@ effects.querySelector('button').onclick = () => effects.close();
 effects.addEventListener('close', () => {
   clip.pause();
   clip.currentTime = 0;
+});
+
+const notesForm = $('#notesForm');
+const send = $('#sendNotes');
+const noteStatus = $('#noteStatus');
+const message = (text, error = false) => {
+  noteStatus.toggleAttribute('data-error',error);
+  noteStatus.textContent = text;
+};
+function feedbackText() {
+  const data = new FormData(notesForm);
+  return ['Reverie 1.1.0','Platform â€” '+(data.get('platform') || 'Unspecified'),
+    'Motion â€” '+data.get('motion'),'Lyrics â€” '+data.get('lyrics').trim(),
+    'Next change â€” '+data.get('suggestion').trim()].join('\n\n');
+}
+$('#saveNotes').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([feedbackText()],{type:'text/plain;charset=utf-8'}));
+  a.download = 'Reverie-notes.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  message(submitted ? 'Text file prepared. Your feedback was already sent.' : 'Text file prepared. Your feedback has not been submitted.');
+};
+$('#copyNotes').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(feedbackText());
+    message(submitted ? 'Copied. Your feedback was already sent.' : 'Copied to your clipboard. Use Send feedback to submit.');
+  } catch { message('Copy unavailable. Try Save text instead.',true); }
+};
+if (navigator.share) {
+  $('#shareNotes').hidden = false;
+  $('#shareNotes').onclick = async () => {
+    try { await navigator.share({title:'Reverie feedback',text:feedbackText()}); }
+    catch (error) { if(error.name!=='AbortError') message('Try Copy or Save text instead.',true); }
+  };
+}
+let submitted = false;
+notesForm.addEventListener('input', () => {
+  if (submitted) {
+    submitted = false;
+    send.disabled = false;
+    send.textContent = 'Send feedback';
+  }
+  message('');
+});
+notesForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if(send.disabled) return;
+  const data = Object.fromEntries(new FormData(notesForm));
+  if(!data.lyrics.trim() && !data.suggestion.trim() && data.motion==='Unsure') {
+    message('Choose a motion preference or write a short note before sending.',true);
+    notesForm.elements.motion.focus();
+    return;
+  }
+  const controls = notesForm.querySelectorAll('select, textarea, button[type="button"]');
+  controls.forEach(field => field.disabled = true);
+  send.disabled = true;
+  send.textContent = 'Sendingâ€¦';
+  message('');
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(),15000);
+  try {
+    const result = await fetch('https://reverieplayer.vercel.app/api/feedback',{
+      method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data),signal:controller.signal
+    });
+    if(result.status===429) return message('Please wait a minute before sending another note.',true);
+    if(result.status!==201 || (await result.json()).ok!==true) throw new Error('Not confirmed');
+    submitted = true;
+    message('Thank you. Your feedback reached the Reverie team.');
+  } catch {
+    message('We couldnâ€™t confirm delivery. Your notes are still here. Retry or save a copy.',true);
+  } finally {
+    clearTimeout(timeout);
+    controls.forEach(field => field.disabled = false);
+    send.disabled = submitted;
+    send.textContent = submitted ? 'Feedback sent' : 'Send feedback';
+  }
 });
