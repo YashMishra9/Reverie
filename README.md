@@ -15,3 +15,9 @@ Both sites send the listening notes form to the production Vercel endpoint. Only
 Open Storage in the Vercel project and browse the private feedback store. Each submission is a JSON file under `feedback/YYYY-MM-DD/` (UTC). Records contain the release version, timestamp, platform, motion preference and two text answers. The public API only accepts submissions. Copy, Save text and Share remain available if delivery fails.
 
 Run `npm ci` and `npm test` for handler checks with mock storage. Test the actual form on production after deployment, including the Pages origin.
+
+## Browser player
+
+The /play/ route is a browser implementation of the core player. Relative links also work under /Reverie/play/ on GitHub Pages. Serve docs over HTTP to test ES modules. No build step is needed.
+
+The bundled demos use a silent clock. Real songs play from browser file handles via local blob URLs. The player does not send audio, metadata or lyrics to a server. Only display preferences are stored locally. The queue is in memory. A matching LRC can accompany a song, or a listener can use the editor to save their own copy. The feedback link opens the main site's separate form with Web player selected.

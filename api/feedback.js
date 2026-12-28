@@ -2,7 +2,7 @@ import { put } from '@vercel/blob';
 import { createHash, randomUUID } from 'node:crypto';
 
 const allowed = new Set(['https://reverieplayer.vercel.app', 'https://yashmishra9.github.io']);
-const platforms = new Set(['Windows', 'Android', 'Both', 'Website preview']);
+const platforms = new Set(['Windows', 'Android', 'Both', 'Web player', 'Website preview']);
 const motions = new Set(['Less', 'Just right', 'More', 'Unsure']);
 const attempts = new Map();
 

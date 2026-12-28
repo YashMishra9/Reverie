@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Reverie · Web player</title>
+<meta name="description" content="Try Reverie in your browser. Play local music, sync lyrics and switch visual scenes. No installation or account required.">
+<link rel="icon" href="../mark.png">
+<link rel="stylesheet" href="player.css">
+<script type="module" src="player.js"></script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<header>
+<a class="brand" href="../" aria-label="Reverie home"><img src="../mark.png" alt="">Reverie <span>Web player</span></a>
+<nav aria-label="Player view">
+<button id="vinyl" aria-pressed="true" data-icon="record">Vinyl</button>
+<button id="lyrics" aria-pressed="false" data-icon="lyrics">Lyrics</button>
+</nav>
+<div class="links">
+<a aria-label="Feedback" href="../?from=player#feedback" target="_blank" rel="noopener" data-icon="message">Feedback</a>
+<a href="../#download" class="get">Get the app <span data-icon="external"></span></a>
+</div>
+</header>
+<section id="stage" aria-label="Now playing">
+<div id="visual">
+<button id="disc" aria-label="Play silent preview">
+<span class="halo"></span><span class="rim"><span class="grooves"></span>
+<span class="label"><span id="sleeve"></span><span class="signature">Reverie</span><i></i><span class="edition">SIDE &nbsp; A &nbsp; ✦ &nbsp; 33⅓</span></span>
+</span>
+<span class="orbit"><i></i><i></i></span>
+</button>
+<div id="verse" hidden>
+<div id="prior"></div><div id="current"></div><div id="translation" dir="auto"></div>
+</div>
+<div id="empty" hidden><h2>Add lyrics</h2><p>Open a timed LRC file or tap along to create one.</p><div><button data-icon="lyrics" class="pill" id="chooseText">Open LRC</button><button class="pill" id="write">Tap to sync</button></div></div>
+</div>
+<div id="caption">
+<h1 id="title" dir="auto">Starlight</h1>
+<div id="artist" dir="auto">Silent preview · Open music for audio</div>
+</div>
+</section>
+<section class="transport" aria-label="Playback controls">
+<div class="timeline"><span id="elapsed">0:00</span><input aria-label="Playback position" type="range" id="seek" min="0" max="30" step="0.01" value="0"><span id="total">0:30</span></div>
+<div class="controls">
+<div class="tools left">
+<button class="pill open" data-icon="folder" id="add">Open music</button>
+<button class="icon" data-icon="queue" id="showQueue" aria-label="Queue" title="Queue"></button>
+</div>
+<div class="keys">
+<button data-icon="shuffle" id="shuffle" aria-pressed="false" aria-label="Shuffle" title="Shuffle"></button>
+<button data-icon="prev" id="prev" aria-label="Previous track" title="Previous"></button>
+<button data-icon="play" id="play" aria-label="Play" title="Play (Space)"></button>
+<button data-icon="next" id="next" aria-label="Next track" title="Next"></button>
+<button data-icon="repeat" id="repeat" aria-label="Repeat off" title="Repeat off"></button>
+</div>
+<div class="tools right">
+<button class="icon" data-icon="volume" aria-label="Volume" title="Volume" id="volume"></button>
+<button data-icon="palette" class="pill" id="looks">Scenes</button>
+<button class="icon" data-icon="settings" aria-label="Settings and lyrics" title="Settings and lyrics" id="settings"></button>
+<button class="icon" data-icon="full" aria-label="Full screen" title="Full screen (F)" id="full"></button>
+</div>
+</div>
+</section>
+</main>
+<audio id="audio" preload="metadata"></audio>
+<input type="file" hidden id="files" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.lrc,.elrc">
+<input type="file" hidden id="lrc" accept=".lrc,.elrc,.txt">
+<div id="drop" hidden>Drop your songs and LRC files here</div>
+<div id="notice" role="status"></div>
+<dialog id="panel" aria-labelledby="heading">
+<div class="panelTitle"><h2 id="heading"></h2><button data-icon="close" aria-label="Close" id="close"></button></div>
+<section id="queuePanel" hidden>
+<button id="addMore" class="pill open" data-icon="folder">Add music</button>
+<p>Choose or drop audio files and matching LRCs. Files stay in this tab and disappear when you reload.</p>
+<div id="tracks"></div>
+<button class="pill" id="samples">Try the silent demos</button>
+</section>
+<section id="lookPanel" hidden>
+<div id="scenes"></div>
+<label class="pair">During instrumental breaks<select id="breaks"></select></label>
+<p>Effects fade before the next word. Choose Lyrics to see them during longer pauses.</p>
+</section>
+<section id="optionsPanel" hidden>
+<div class="buttons"><button class="pill" data-icon="lyrics" id="loadText">Open LRC</button><button class="pill" id="edit">Tap to sync</button></div>
+<label class="pair" for="offset">Lyric timing <output id="shift">In sync</output></label>
+<input type="range" id="offset" min="-3000" max="3000" step="50" value="0">
+<div class="ends">Later <button id="reset">Reset</button> Earlier</div>
+<label class="pair">Larger lyrics<input id="large" type="checkbox"></label>
+<label class="pair">High contrast<input id="contrast" type="checkbox"></label>
+<label class="pair">Reduce motion<input id="quiet" type="checkbox"></label>
+<p>Space plays or pauses. Use ← and → to seek, L to switch views and F for full screen.</p>
+<button id="share" class="pill" data-icon="share">Share player link</button>
+</section>
+<section id="syncPanel" hidden>
+<p>Enter one line per row. Add a translation after | if you like. Start from the beginning, then tap as each cue arrives.</p>
+<textarea id="text" rows="5" placeholder="One line at a time | Optional translation" aria-label="Lyrics to sync" maxlength="50000"></textarea>
+<label class="pair">Time every word<input type="checkbox" id="byWord"></label>
+<div id="prompt" aria-live="polite"></div>
+<div class="buttons"><button class="pill" id="start">Start</button><button class="pill open" id="tap" disabled>Tap · Space</button><button class="pill" id="undo" disabled>Undo</button></div>
+<div class="buttons"><button class="pill" id="pauseSync">Play / pause</button><button class="pill" id="save" disabled>Save LRC</button></div>
+</section>
+<section id="soundPanel" hidden>
+<input type="range" min="0" max="1" value="1" step="0.01" aria-label="Volume" id="level">
+<div class="pair"><button class="pill" id="mute">Mute</button><output id="percent">100%</output></div>
+<p id="soundHint"></p>
+</section>
+</dialog>
+</body></html>

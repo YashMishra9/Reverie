@@ -52,6 +52,7 @@ effects.addEventListener('close', () => {
 });
 
 const notesForm = $('#notesForm');
+if (new URLSearchParams(location.search).get('from') === 'player') notesForm.elements.platform.value = 'Web player';
 const send = $('#sendNotes');
 const noteStatus = $('#noteStatus');
 const message = (text, error = false) => {

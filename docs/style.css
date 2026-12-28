@@ -109,3 +109,7 @@ main{overflow-x:clip}
  .listening p,.listening small{font-size:.9rem}
 }
 @media(max-width:360px){.listening{flex-direction:column;gap:18px;align-items:flex-start}.listening video{width:152px;align-self:center}}
+.trial{display:inline-flex;align-items:center;gap:8px;padding-block:10px;margin-top:12px;font-size:1rem;font-weight:600;color:#e1c8ff}
+.trial span{font-size:.84rem;font-weight:400;border-left:1px solid #ffffff42;margin-left:6px;padding-left:14px;color:#c8bfd7}
+.trial:hover{color:white}
+@media(max-width:850px){.trial{margin-top:6px}}
