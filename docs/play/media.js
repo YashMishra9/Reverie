@@ -6,7 +6,7 @@ export async function tags(file) {
   const size=bytes(head,6,4,true);
   if(size>6*1024*1024)return {};
   const block=new Uint8Array(await file.slice(10,10+size).arrayBuffer());
-  const names={TIT2:'title',TPE1:'artist',TCON:'genre'};
+  const names={TIT2:'title',TPE1:'artist',TALB:'album',TCON:'genre'};
   const result={};
   for(let i=0;i+10<block.length;){
     const id=String.fromCharCode(...block.slice(i,i+4));

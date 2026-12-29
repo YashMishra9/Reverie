@@ -18,6 +18,10 @@ Run `npm ci` and `npm test` for handler checks with mock storage. Test the actua
 
 ## Browser player
 
-The /play/ route is a browser implementation of the core player. Relative links also work under /Reverie/play/ on GitHub Pages. Serve docs over HTTP to test ES modules. No build step is needed.
+Serve docs over HTTP and open /play/. The same build also runs under /Reverie/play/ on GitHub Pages. The desktop home uses the scene picker. Compact portrait layouts use the clock and record. Both use the same HTML audio element and lyric clock.
 
-The bundled demos use a silent clock. Real songs play from browser file handles via local blob URLs. The player does not send audio, metadata or lyrics to a server. Only display preferences are stored locally. The queue is in memory. A matching LRC can accompany a song, or a listener can use the editor to save their own copy. The feedback link opens the main site's separate form with Web player selected.
+Open files or a folder to play local audio. Include a matching LRC or open it separately. The preview button runs a silent clock. Ctrl+K searches the local library and ? opens the keyboard guide. Choose Library → Keep queue on device or save a playlist to retain copies in this browser. The app uses IndexedDB for audio and saved lyrics, and localStorage for preferences, song settings, playlist order, playback position and opt-in Memories. Clearing site data removes these copies. Keep the originals. Feedback opens the separate website form with Web player selected.
+
+The service worker caches the static player and scene artwork, never audio, lyrics, feedback or installers. Change the cache version in docs/play/sw.js when deploying player changes. Close existing tabs after an update. Browser playback, lock screen controls, fullscreen and recording depend on browser support. The clip recorder renders a silent vertical video with the current scene palette and local cues.
+
+Run npm test for feedback, timing and library tests. For a manual check, play a pair of local tracks and matching lyrics, save the queue, then reload offline after the worker has finished installing. Check the active song, position, playlist and lyric offset. Test the compact controls and full-size layout before release.

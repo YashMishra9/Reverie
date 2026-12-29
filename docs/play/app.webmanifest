@@ -1,0 +1,6 @@
+{
+  "name":"Reverie Music Player","short_name":"Reverie",
+  "start_url":"./","scope":"./","display":"standalone",
+  "theme_color":"#0a0912","background_color":"#0a0912",
+  "icons":[{"src":"../mark.png","sizes":"128x128","type":"image/png"}]
+}

@@ -4,36 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Reverie · Web player</title>
-<meta name="description" content="Try Reverie in your browser. Play local music, sync lyrics and switch visual scenes. No installation or account required.">
+<meta name="description" content="Your music library and visual player in the browser. Play local music, sync lyrics and switch visual scenes. No installation or account required.">
+<meta name="theme-color" content="#0a0912">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="../mark.png">
 <link rel="icon" href="../mark.png">
 <link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="studio.css">
 <script type="module" src="player.js"></script>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
-<main>
+<div id="home">
+  <div id="planet"></div>
+  <div class="homeTop">
+    <a class="brand" href="../"><img src="../mark.png" alt="">Reverie</a>
+    <button class="pill" data-do="library">Library</button>
+    <button class="search" data-do="search" data-icon="search">What do you want to play?<kbd>Ctrl + K</kbd></button>
+    <button class="pill" data-do="memories">Memories</button>
+    <button class="pill" data-do="settings" aria-label="Settings" data-icon="settings"><span>Settings</span></button>
+  </div>
+  <div id="mobileArt">
+    <div class="date"></div><div class="clock"></div>
+    <button id="recordHome" data-do="enter" aria-label="Enter player"><span>Reverie</span><i></i></button>
+    <div id="homeTitle">Music in motion</div>
+  </div>
+  <div class="hero">
+    <div class="intro">
+      <div id="sceneNo"></div>
+      <h1 id="sceneName">Director’s Cut</h1>
+      <p id="sceneDesc"></p>
+      <div class="buttons">
+        <button class="pill peach" data-do="files">Open files</button>
+        <button class="pill open" data-do="enter" data-icon="play">Enter player</button>
+        <button class="pill" data-do="demo" title="Silent preview">Preview</button>
+      </div>
+    </div>
+    <div class="now"><button id="toSong" data-do="enter"><img id="nowArt" src="../mark.png" alt=""><span><b id="nowTitle">Your music</b><small id="nowArtist">Open files or choose from Library</small></span></button><button id="quickPlay" data-icon="play" aria-label="Play"></button></div>
+  </div>
+  <div class="choices">
+    <div class="row"><strong>Choose a look</strong><button class="pill" data-do="looks">Customize &nbsp; +</button>
+      <button id="help" data-do="keys">? &nbsp; Shortcuts</button>
+    </div>
+    <div id="looksHome"></div>
+    <div class="mobileActions">
+      <button class="pill peach" id="mobileStart" data-do="library">Music library</button>
+      <button class="pill" data-do="files">Open files</button><button class="pill" data-do="demo" title="Silent preview">Preview</button>
+    </div>
+  </div>
+</div>
+<main hidden id="player">
 <header>
-<a class="brand" href="../" aria-label="Reverie home"><img src="../mark.png" alt="">Reverie <span>Web player</span></a>
-<nav aria-label="Player view">
+<button class="brand" data-do="home" title="Home (H)"><img src="../mark.png" alt="">Reverie</button>
+<nav aria-label="Display mode">
+<button id="lyrics" aria-pressed="false">Center</button>
+<button id="roam" aria-pressed="false">Roaming</button>
 <button id="vinyl" aria-pressed="true" data-icon="record">Vinyl</button>
-<button id="lyrics" aria-pressed="false" data-icon="lyrics">Lyrics</button>
+<button id="muse" aria-pressed="false">Muse</button>
 </nav>
 <div class="links">
-<a aria-label="Feedback" href="../?from=player#feedback" target="_blank" rel="noopener" data-icon="message">Feedback</a>
-<a href="../#download" class="get">Get the app <span data-icon="external"></span></a>
+<button class="pill" data-do="library">Library</button>
+<button class="icon" data-do="settings" data-icon="settings" aria-label="Customize"></button>
 </div>
 </header>
+<div id="watch"><div class="date"></div><div class="clock"></div></div>
 <section id="stage" aria-label="Now playing">
 <div id="visual">
-<button id="disc" aria-label="Play silent preview">
+<button id="portrait" hidden aria-label="Toggle immersive view"></button>
+<button id="disc" aria-label="Toggle immersive view">
 <span class="halo"></span><span class="rim"><span class="grooves"></span>
 <span class="label"><span id="sleeve"></span><span class="signature">Reverie</span><i></i><span class="edition">SIDE &nbsp; A &nbsp; ✦ &nbsp; 33⅓</span></span>
 </span>
 <span class="orbit"><i></i><i></i></span>
 </button>
+<div id="underDisc" hidden><b dir="auto"></b><span dir="auto"></span></div>
 <div id="verse" hidden>
 <div id="prior"></div><div id="current"></div><div id="translation" dir="auto"></div>
 </div>
@@ -68,6 +115,8 @@
 </section>
 </main>
 <audio id="audio" preload="metadata"></audio>
+<input type="file" hidden id="folder" webkitdirectory multiple>
+<input type="file" hidden id="portraitFile" accept="image/jpeg,image/png,image/webp">
 <input type="file" hidden id="files" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.lrc,.elrc">
 <input type="file" hidden id="lrc" accept=".lrc,.elrc,.txt">
 <div id="drop" hidden>Drop your songs and LRC files here</div>
@@ -76,16 +125,25 @@
 <div class="panelTitle"><h2 id="heading"></h2><button data-icon="close" aria-label="Close" id="close"></button></div>
 <section id="queuePanel" hidden>
 <button id="addMore" class="pill open" data-icon="folder">Add music</button>
-<p>Choose or drop audio files and matching LRCs. Files stay in this tab and disappear when you reload.</p>
+<p>Open files for this session or keep a copy on this device in Library.</p>
+<div class="buttons"><button class="pill" data-do="library">Library</button><button class="pill" id="saveList">Save playlist</button></div>
 <div id="tracks"></div>
 <button class="pill" id="samples">Try the silent demos</button>
 </section>
 <section id="lookPanel" hidden>
+<label class="pair">Display mode<select id="mode"><option value="lyrics">Center</option><option value="roam">Roaming</option><option value="vinyl">Vinyl</option><option value="muse">Muse</option></select></label>
 <div id="scenes"></div>
 <label class="pair">During instrumental breaks<select id="breaks"></select></label>
-<p>Effects fade before the next word. Choose Lyrics to see them during longer pauses.</p>
+<p>Effects fade before the next word in Center and Roaming.</p>
+<div class="buttons"><button class="pill" id="photo">Choose Muse photo</button><button class="pill" id="resetPhoto">Use cover</button></div>
+<label class="pair">Preset<select id="slot"><option>Look 1</option><option>Look 2</option><option>Look 3</option></select></label>
+<div class="buttons"><button class="pill" id="saveLook">Save look</button><button class="pill" id="loadLook">Apply</button><output id="savedLook"></output></div>
 </section>
 <section id="optionsPanel" hidden>
+<div class="buttons"><button class="pill" data-do="looks">Scenes & modes</button><button class="pill" data-do="showQueue">Queue</button><button class="pill" id="expand">Full screen</button><button class="pill" data-do="library">Library</button><button class="pill" data-do="memories">Memories</button></div>
+<label class="pair">Clock<input id="clockOn" type="checkbox"></label>
+<label class="pair">Edge lighting<input id="edges" type="checkbox"></label>
+<label class="pair">Lyric style<select id="type"><option>Bold</option><option>Serif</option><option>Light</option><option>Mono</option></select></label>
 <div class="buttons"><button class="pill" data-icon="lyrics" id="loadText">Open LRC</button><button class="pill" id="edit">Tap to sync</button></div>
 <label class="pair" for="offset">Lyric timing <output id="shift">In sync</output></label>
 <input type="range" id="offset" min="-3000" max="3000" step="50" value="0">
@@ -94,7 +152,11 @@
 <label class="pair">High contrast<input id="contrast" type="checkbox"></label>
 <label class="pair">Reduce motion<input id="quiet" type="checkbox"></label>
 <p>Space plays or pauses. Use ← and → to seek, L to switch views and F for full screen.</p>
-<button id="share" class="pill" data-icon="share">Share player link</button>
+<div class="buttons">
+<button class="pill" id="clip">15 s silent clip</button><button class="pill" data-do="keys">Shortcuts</button>
+<a class="pill" href="../?from=player#feedback" target="_blank" rel="noopener">Feedback</a>
+<a class="pill" href="../#download">Get the apps</a>
+<button id="share" class="pill" data-icon="share">Share player link</button></div><p id="offline"></p>
 </section>
 <section id="syncPanel" hidden>
 <p>Enter one line per row. Add a translation after | if you like. Start from the beginning, then tap as each cue arrives.</p>
@@ -109,5 +171,25 @@
 <div class="pair"><button class="pill" id="mute">Mute</button><output id="percent">100%</output></div>
 <p id="soundHint"></p>
 </section>
+<section id="libraryPanel" hidden>
+<div class="buttons"><button class="pill peach" data-do="files">Open files</button><button class="pill" id="openFolder">Open folder</button><button class="pill" data-do="showQueue">Queue</button></div>
+<p>Open songs and matching LRCs together. Saved copies stay in this browser until you remove them or the browser clears site storage.</p>
+<div id="saveTools" class="buttons"><button id="store" class="pill open">Keep queue on device</button><button class="pill" data-do="saveList">Save playlist</button></div>
+<p id="libraryStatus" role="status"></p>
+<input id="search" type="search" placeholder="Search songs, artists and albums" aria-label="Search library">
+<div class="buttons" id="filters"><button class="pill" data-filter="Songs">Songs</button><button class="pill" data-filter="Albums">Albums</button><button class="pill" data-filter="Playlists">Playlists</button></div>
+<div id="catalog"></div>
+</section>
+<section id="memPanel" hidden>
+<label class="pair">Remember listens<input id="remember" type="checkbox"></label>
+<p>After 30 seconds of listening, count a play on this device. Includes song titles, artists and scenes.</p>
+<div id="stats"></div>
+<div class="buttons"><button id="card" class="pill">Save PNG</button><button id="clearStats" class="pill">Clear history</button></div>
+</section>
+<section id="keyPanel" hidden>
+<dl>
+<dt>H / Enter</dt><dd>Home / enter player</dd><dt>Ctrl + K</dt><dd>Search library</dd><dt>Ctrl + O</dt><dd>Open files</dd><dt>Space</dt><dd>Play or pause</dd><dt>← / →</dt><dd>Seek 5 seconds</dd><dt>1 – 7</dt><dd>Choose scene</dd><dt>L</dt><dd>Switch display mode</dd><dt>S / M</dt><dd>Settings / reduce motion</dd><dt>Ctrl + J</dt><dd>Cycle saved looks</dd><dt>P / F</dt><dd>Mini player / full screen</dd><dt>Esc</dt><dd>Show controls</dd><dt>?</dt><dd>Shortcuts</dd>
+</dl></section>
+<section id="clipPanel" hidden><canvas width="720" height="1280" id="poster"></canvas><p id="clipStatus"></p><div class="buttons"><button class="pill open" id="recordClip">Record</button><a id="saveClip" class="pill" hidden>Save video</a></div></section>
 </dialog>
 </body></html>
